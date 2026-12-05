@@ -175,3 +175,19 @@ def test_api_chunking_endpoints_and_errors() -> None:
     )
     assert cmp_resp.status_code == 200
     assert len(cmp_resp.json()["comparisons"]) == 2
+
+
+def test_chunking_multibyte_utf8_emojis_preserves_clean_boundaries() -> None:
+    """Regression test for issue #4: chunking must not split multi-byte UTF-8 emojis."""
+    text = ("Hello 🚀🔥💡 world! " * 8).strip()
+    res = split_text_into_chunks(
+        text=text,
+        chunk_size=12,
+        chunk_overlap=3,
+        generate_chunk_embeddings=False,
+    )
+    assert res.total_chunks >= 4
+    for ch in res.chunks:
+        assert "\ufffd" not in ch.text
+        assert "\ufffd" not in ch.overlap_preview
+        assert text[ch.start_char : ch.end_char] == ch.text
