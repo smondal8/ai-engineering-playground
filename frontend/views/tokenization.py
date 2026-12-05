@@ -58,14 +58,13 @@ def _render_token_pills(tokens: list[dict[str, Any]]) -> None:
         )
         spans.append(
             f'<span title="{title}" style="background-color:{color}; color:#111827; '
-            f'padding:4px 9px; margin:3px; border-radius:6px; border:1px solid #cbd5e1; '
-            f'display:inline-block; font-family:monospace; font-size:1.08rem;">'
-            f'{label}<sub style="color:#475569; margin-left:5px; font-size:0.78em;">{tok["token_id"]}</sub></span>'
+            f'padding:5px 10px; margin:4px; border-radius:6px; border:1px solid #cbd5e1; '
+            f'display:inline-block; font-family:monospace; font-size:19px;">'
+            f'{label}<sub style="color:#475569; margin-left:6px; font-size:14px;">{tok["token_id"]}</sub></span>'
         )
-    st.markdown(
-        f'<div style="line-height:2.5; padding:14px; background:#f8fafc; '
-        f'border-radius:8px; border:1px solid #e2e8f0;">{"".join(spans)}</div>',
-        unsafe_allow_html=True,
+    st.html(
+        f'<div style="line-height:2.6; padding:16px; background:#f8fafc; '
+        f'border-radius:8px; border:1px solid #e2e8f0;">{"".join(spans)}</div>'
     )
 
 
