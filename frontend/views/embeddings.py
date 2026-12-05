@@ -12,6 +12,7 @@ from frontend.api_client import (
     analyze_embeddings,
     pairwise_similarity,
 )
+from frontend.ui_helpers import render_table
 
 _DEFAULT_SENTENCES = "\n".join(
     [
@@ -168,7 +169,7 @@ def _render_batch_tab() -> None:
             for item in res["sentences"]
         ]
     )
-    st.dataframe(vec_df, use_container_width=True, hide_index=True)
+    render_table(vec_df)
 
     labels = [item["label"] for item in res["sentences"]]
     col_heat, col_pca = st.columns(2)
@@ -191,7 +192,7 @@ def _render_batch_tab() -> None:
 
     st.markdown("**Raw Similarity Matrix Table**")
     sim_df = pd.DataFrame(res["similarity_matrix"], index=labels, columns=labels)
-    st.dataframe(sim_df, use_container_width=True)
+    render_table(sim_df, include_index=True)
 
 
 def _render_pairwise_tab() -> None:
@@ -238,7 +239,7 @@ def _render_pairwise_tab() -> None:
             "Sentence B": res["first_10_b"],
         }
     )
-    st.dataframe(comp_df, use_container_width=True, hide_index=True)
+    render_table(comp_df)
 
 
 def _render_learn_tab() -> None:
