@@ -19,60 +19,76 @@ st.set_page_config(
     layout="wide",
 )
 
-st.markdown(
-    """
-    <style>
-    /* Increase overall UI typography and spacing for comfortable reading */
-    html, body, [class*="css"] {
-        font-size: 18px !important;
-    }
-    .block-container {
-        padding-top: 2rem;
-        padding-left: 2.5rem;
-        padding-right: 2.5rem;
-        max-width: 1400px;
-    }
-    h1 { font-size: 2.3rem !important; }
-    h2 { font-size: 1.8rem !important; }
-    h3 { font-size: 1.4rem !important; }
-    p, li, .stMarkdown, .stAlert p {
-        font-size: 1.08rem !important;
-        line-height: 1.65 !important;
-    }
-    [data-testid="stCaptionContainer"], .stCaption {
-        font-size: 0.96rem !important;
-    }
-    /* Inputs, buttons, tabs, and sidebar */
-    textarea, input, select, .stSelectbox div[data-baseweb="select"] {
-        font-size: 1.05rem !important;
-    }
-    .stButton > button {
-        font-size: 1.02rem !important;
-        padding: 0.5rem 1rem !important;
-    }
-    button[data-baseweb="tab"] p {
-        font-size: 1.08rem !important;
-        font-weight: 600 !important;
-    }
-    [data-testid="stMetricLabel"] p {
-        font-size: 1rem !important;
-    }
-    [data-testid="stMetricValue"] {
-        font-size: 2rem !important;
-    }
-    pre, code {
-        font-size: 0.98rem !important;
-    }
-    section[data-testid="stSidebar"] {
-        min-width: 290px !important;
-    }
-    section[data-testid="stSidebar"] label p {
-        font-size: 1.06rem !important;
-        padding: 0.15rem 0;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
+st.html(
+    """<style>
+html {
+    font-size: 20px !important;
+}
+[data-testid="stMainBlockContainer"] {
+    max-width: 1440px !important;
+    padding: 4.5rem 2.5rem 2.5rem 2.5rem !important;
+}
+[data-testid="stHeading"] h1 {
+    font-size: 40px !important;
+}
+[data-testid="stHeading"] h2 {
+    font-size: 30px !important;
+}
+[data-testid="stHeading"] h3 {
+    font-size: 24px !important;
+}
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] li,
+[data-testid="stAlert"] p {
+    font-size: 19px !important;
+    line-height: 1.65 !important;
+}
+[data-testid="stCaptionContainer"] p {
+    font-size: 16px !important;
+}
+[data-testid="stWidgetLabel"] p {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
+textarea,
+input,
+[data-baseweb="select"] * {
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+}
+[data-testid="stBaseButton-primary"] p,
+[data-testid="stBaseButton-secondary"] p {
+    font-size: 17px !important;
+}
+button[data-baseweb="tab"] p {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
+[data-testid="stExpander"] summary p {
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
+[data-testid="stMetricLabel"] p {
+    font-size: 17px !important;
+}
+[data-testid="stMetricValue"] {
+    font-size: 36px !important;
+}
+pre,
+code,
+[data-testid="stCode"] * {
+    font-size: 16px !important;
+}
+[data-testid="stSidebar"] {
+    min-width: 320px !important;
+}
+[data-testid="stSidebar"] h1 {
+    font-size: 28px !important;
+}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    font-size: 18px !important;
+}
+</style>"""
 )
 
 st.sidebar.title("AI Engineering Playground")
