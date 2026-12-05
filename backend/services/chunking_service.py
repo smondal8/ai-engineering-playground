@@ -1,5 +1,7 @@
 """Document chunking service with configurable token size, overlap, and retrieval comparison."""
 
+import codecs
+
 from backend.config import get_settings
 from backend.schemas.chunking import (
     ChunkCompareResponse,
@@ -25,6 +27,47 @@ def _validate_chunk_params(text: str, chunk_size: int, chunk_overlap: int) -> st
     return text.strip()
 
 
+def _compute_utf8_boundaries(
+    enc,
+    token_ids: list[int],
+) -> tuple[list[int], dict[int, int]]:
+    """Return sorted token indices aligned to complete UTF-8 characters and their char offsets."""
+    decoder = codecs.getincrementaldecoder("utf-8")("strict")
+    boundaries = [0]
+    char_offsets = {0: 0}
+    running_chars = 0
+    total = len(token_ids)
+
+    for tok_idx, tid in enumerate(token_ids, start=1):
+        raw_bytes = enc.decode_single_token_bytes(tid)
+        decoded = decoder.decode(raw_bytes, final=(tok_idx == total))
+        running_chars += len(decoded)
+        if decoder.getstate()[0] == b"":
+            boundaries.append(tok_idx)
+            char_offsets[tok_idx] = running_chars
+
+    if boundaries[-1] != total:
+        boundaries.append(total)
+        char_offsets[total] = running_chars
+
+    return boundaries, char_offsets
+
+
+def _snap_boundary_le(boundaries: list[int], target: int, min_exclusive: int) -> int:
+    """Pick the largest valid UTF-8 boundary <= target and > min_exclusive, or next > min_exclusive."""
+    chosen: int | None = None
+    for b in boundaries:
+        if b <= min_exclusive:
+            continue
+        if b <= target:
+            chosen = b
+        else:
+            if chosen is None:
+                chosen = b
+            break
+    return chosen if chosen is not None else boundaries[-1]
+
+
 def split_text_into_chunks(
     text: str,
     chunk_size: int = 100,
@@ -38,26 +81,37 @@ def split_text_into_chunks(
     token_ids = enc.encode(clean_text)
     total_tokens = len(token_ids)
 
-    step = chunk_size - chunk_overlap
-    windows: list[tuple[int, int]] = []
-    for start_tok in range(0, total_tokens, step):
-        end_tok = min(start_tok + chunk_size, total_tokens)
-        windows.append((start_tok, end_tok))
+    boundaries, char_offsets = _compute_utf8_boundaries(enc, token_ids)
+    windows: list[tuple[int, int, int]] = []
+    start_tok = 0
+    prev_end_tok = 0
+
+    while start_tok < total_tokens:
+        raw_end = min(start_tok + chunk_size, total_tokens)
+        end_tok = _snap_boundary_le(boundaries, raw_end, min_exclusive=start_tok)
+        overlap_toks = max(0, prev_end_tok - start_tok) if windows else 0
+        windows.append((start_tok, end_tok, overlap_toks))
         if end_tok == total_tokens:
             break
+
+        raw_next_start = max(start_tok + 1, end_tok - chunk_overlap)
+        next_start = _snap_boundary_le(boundaries, raw_next_start, min_exclusive=start_tok)
+        if next_start >= end_tok:
+            next_start = end_tok
+        prev_end_tok = end_tok
+        start_tok = next_start
 
     chunk_texts: list[str] = []
     chunk_meta: list[dict] = []
 
-    for idx, (start_tok, end_tok) in enumerate(windows):
+    for idx, (start_tok, end_tok, overlap_toks) in enumerate(windows):
         chunk_toks = token_ids[start_tok:end_tok]
         chunk_text = enc.decode(chunk_toks)
-        start_char = len(enc.decode(token_ids[:start_tok])) if start_tok > 0 else 0
-        end_char = start_char + len(chunk_text)
+        start_char = char_offsets[start_tok]
+        end_char = char_offsets[end_tok]
 
-        overlap_toks = chunk_overlap if idx > 0 else 0
         overlap_preview = (
-            enc.decode(token_ids[start_tok : min(start_tok + overlap_toks, end_tok)])
+            enc.decode(token_ids[start_tok : start_tok + overlap_toks])
             if overlap_toks > 0
             else ""
         )
