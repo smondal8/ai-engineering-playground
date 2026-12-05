@@ -24,69 +24,103 @@ st.html(
 html {
     font-size: 20px !important;
 }
-[data-testid="stMainBlockContainer"] {
-    max-width: 1440px !important;
-    padding: 4.5rem 2.5rem 2.5rem 2.5rem !important;
+[data-testid="stApp"] [data-testid="stMainBlockContainer"] {
+    max-width: 1480px !important;
+    padding: 4.5rem 2.5rem 3rem 2.5rem !important;
 }
-[data-testid="stHeading"] h1 {
-    font-size: 40px !important;
+[data-testid="stApp"] h1 {
+    font-size: 42px !important;
+    line-height: 1.25 !important;
 }
-[data-testid="stHeading"] h2 {
-    font-size: 30px !important;
+[data-testid="stApp"] h2 {
+    font-size: 34px !important;
+    line-height: 1.3 !important;
 }
-[data-testid="stHeading"] h3 {
-    font-size: 24px !important;
+[data-testid="stApp"] h3 {
+    font-size: 26px !important;
+    line-height: 1.35 !important;
 }
-[data-testid="stMarkdownContainer"] p,
-[data-testid="stMarkdownContainer"] li,
-[data-testid="stAlert"] p {
-    font-size: 19px !important;
+[data-testid="stApp"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stApp"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stApp"] [data-testid="stAlert"] p {
+    font-size: 20px !important;
     line-height: 1.65 !important;
 }
-[data-testid="stCaptionContainer"] p {
-    font-size: 16px !important;
+[data-testid="stApp"] [data-testid="stCaptionContainer"] p {
+    font-size: 17px !important;
+    line-height: 1.5 !important;
 }
-[data-testid="stWidgetLabel"] p {
-    font-size: 18px !important;
+[data-testid="stApp"] [data-testid="stWidgetLabel"] p {
+    font-size: 19px !important;
     font-weight: 600 !important;
 }
-textarea,
-input,
-[data-baseweb="select"] * {
+[data-testid="stApp"] textarea,
+[data-testid="stApp"] input,
+[data-testid="stApp"] [data-baseweb="select"] * {
+    font-size: 19px !important;
+    line-height: 1.5 !important;
+}
+[data-testid="stApp"] [data-testid="stBaseButton-primary"] p,
+[data-testid="stApp"] [data-testid="stBaseButton-secondary"] p {
+    font-size: 18px !important;
+}
+[data-testid="stApp"] button[data-baseweb="tab"] p {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+}
+[data-testid="stApp"] [data-testid="stExpander"] summary p {
+    font-size: 19px !important;
+    font-weight: 600 !important;
+}
+[data-testid="stApp"] [data-testid="stMetricLabel"] p {
+    font-size: 18px !important;
+}
+[data-testid="stApp"] [data-testid="stMetricValue"] {
+    font-size: 40px !important;
+}
+[data-testid="stApp"] pre,
+[data-testid="stApp"] code,
+[data-testid="stApp"] [data-testid="stCode"] * {
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+}
+[data-testid="stApp"] [data-testid="stSidebar"] {
+    min-width: 330px !important;
+}
+[data-testid="stApp"] [data-testid="stSidebar"] h1 {
+    font-size: 30px !important;
+}
+[data-testid="stApp"] [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    font-size: 19px !important;
+}
+[data-testid="stApp"] [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    font-size: 16px !important;
+}
+.pg-table-wrap {
+    overflow: auto;
+    border: 1px solid rgba(128, 128, 128, 0.3);
+    border-radius: 8px;
+    margin: 0.5rem 0 1.25rem 0;
+}
+.pg-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
     font-size: 18px !important;
     line-height: 1.5 !important;
 }
-[data-testid="stBaseButton-primary"] p,
-[data-testid="stBaseButton-secondary"] p {
-    font-size: 17px !important;
+.pg-table-wrap th,
+.pg-table-wrap td {
+    padding: 10px 14px !important;
+    text-align: left !important;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.22);
+    vertical-align: top;
 }
-button[data-baseweb="tab"] p {
-    font-size: 18px !important;
-    font-weight: 600 !important;
-}
-[data-testid="stExpander"] summary p {
-    font-size: 18px !important;
-    font-weight: 600 !important;
-}
-[data-testid="stMetricLabel"] p {
-    font-size: 17px !important;
-}
-[data-testid="stMetricValue"] {
-    font-size: 36px !important;
-}
-pre,
-code,
-[data-testid="stCode"] * {
-    font-size: 16px !important;
-}
-[data-testid="stSidebar"] {
-    min-width: 320px !important;
-}
-[data-testid="stSidebar"] h1 {
-    font-size: 28px !important;
-}
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-    font-size: 18px !important;
+.pg-table-wrap thead th {
+    position: sticky;
+    top: 0;
+    font-weight: 700;
+    background: rgba(128, 128, 128, 0.16);
+    backdrop-filter: blur(4px);
 }
 </style>"""
 )

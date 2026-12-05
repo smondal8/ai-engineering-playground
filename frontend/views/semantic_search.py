@@ -12,6 +12,7 @@ from frontend.api_client import (
     reset_kb_documents,
     search_kb,
 )
+from frontend.ui_helpers import render_table
 
 _PRESET_QUERIES: dict[str, str] = {
     "Stateless Login (Synonym Test)": (
@@ -146,7 +147,7 @@ def _render_kb_tab() -> None:
         docs = list_kb_documents()
         st.markdown(f"**Currently Indexed Documents ({len(docs)})**")
         df = pd.DataFrame(docs)[["doc_id", "category", "title", "content"]]
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        render_table(df)
     except BackendAPIError as exc:
         st.error(str(exc))
 

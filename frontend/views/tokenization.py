@@ -14,6 +14,7 @@ from frontend.api_client import (
     encode_text,
     list_encodings,
 )
+from frontend.ui_helpers import render_table
 
 _TOKEN_PILL_COLORS = [
     "#dbeafe",
@@ -175,7 +176,7 @@ def _render_encode_tab(encoding_name: str) -> None:
     df = pd.DataFrame(result["tokens"])[
         ["index", "token_id", "display_text", "byte_length", "hex_bytes", "is_partial_utf8"]
     ]
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    render_table(df)
 
     st.markdown("**Why Were Words Split Into Multiple Tokens?**")
     split_words = result.get("split_words", [])
@@ -196,7 +197,7 @@ def _render_encode_tab(encoding_name: str) -> None:
                 for item in split_words
             ]
         )
-        st.dataframe(split_df, use_container_width=True, hide_index=True)
+        render_table(split_df)
     else:
         st.success(
             "Every standalone word in this input mapped to a single token (note: in full text, "
@@ -307,7 +308,7 @@ def _render_compare_tab(encoding_name: str) -> None:
             for item in comp["results"]
         ]
     )
-    st.dataframe(summary_df, use_container_width=True, hide_index=True)
+    render_table(summary_df)
 
     chart_df = pd.DataFrame(
         {

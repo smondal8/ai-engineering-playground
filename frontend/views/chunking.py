@@ -11,6 +11,7 @@ from frontend.api_client import (
     split_chunks,
     upload_document_for_chunking,
 )
+from frontend.ui_helpers import render_table
 
 _SAMPLE_LONG_DOCUMENT = """\
 # Microservice Architecture & AI Retrieval Runbook
@@ -134,7 +135,7 @@ def _render_split_tab(doc_text: str) -> None:
             for ch in res["chunks"]
         ]
     )
-    st.dataframe(summary_df, use_container_width=True, hide_index=True)
+    render_table(summary_df)
 
     chart_df = pd.DataFrame(
         {
@@ -208,7 +209,7 @@ def _render_compare_tab(doc_text: str) -> None:
             for item in comp["comparisons"]
         ]
     )
-    st.dataframe(metrics_df, use_container_width=True, hide_index=True)
+    render_table(metrics_df)
 
     cols = st.columns(len(comp["comparisons"]))
     for col, item in zip(cols, comp["comparisons"]):
