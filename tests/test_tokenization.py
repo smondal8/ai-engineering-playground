@@ -163,3 +163,23 @@ def test_api_error_handling_for_bad_inputs() -> None:
         json={"texts": ["only one"], "encoding_name": "cl100k_base"},
     )
     assert bad_cmp_resp.status_code == 422
+
+
+def test_literal_special_tokens_are_tokenized_safely() -> None:
+    """Regression test for issue #3: literal special-token markers must not crash encode."""
+    text = "Prompt example: <|endoftext|> and <|fim_prefix|>"
+    resp = client.post(
+        "/api/tokenization/encode",
+        json={"text": text, "encoding_name": "cl100k_base"},
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["round_trip_matches"] is True
+    assert data["decoded_text"] == text
+
+    unmapped_resp = client.post(
+        "/api/tokenization/decode",
+        json={"token_ids": [100256], "encoding_name": "cl100k_base"},
+    )
+    assert unmapped_resp.status_code == 400
+    assert "Unmapped token ID" in unmapped_resp.json()["detail"]
