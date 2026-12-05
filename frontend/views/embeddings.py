@@ -55,19 +55,19 @@ _EXPERIMENT_PRESETS: dict[str, tuple[list[str], str]] = {
 def _plot_similarity_heatmap(matrix: list[list[float]], labels: list[str]) -> plt.Figure:
     """Create a Matplotlib annotated heatmap for the N x N cosine similarity matrix."""
     arr = np.array(matrix, dtype=float)
-    fig, ax = plt.subplots(figsize=(6.2, 5.0))
+    fig, ax = plt.subplots(figsize=(6.8, 5.4))
     im = ax.imshow(arr, cmap="YlGnBu", vmin=-0.1, vmax=1.0)
     ax.set_xticks(range(len(labels)))
     ax.set_yticks(range(len(labels)))
-    ax.set_xticklabels(labels)
-    ax.set_yticklabels(labels)
-    ax.set_title("Cosine Similarity Matrix")
+    ax.set_xticklabels(labels, fontsize=11)
+    ax.set_yticklabels(labels, fontsize=11)
+    ax.set_title("Cosine Similarity Matrix", fontsize=13)
 
     for i in range(arr.shape[0]):
         for j in range(arr.shape[1]):
             val = arr[i, j]
             text_color = "white" if val > 0.55 else "#0f172a"
-            ax.text(j, i, f"{val:.2f}", ha="center", va="center", color=text_color, fontsize=9)
+            ax.text(j, i, f"{val:.2f}", ha="center", va="center", color=text_color, fontsize=11)
 
     fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
     fig.tight_layout()
@@ -79,28 +79,29 @@ def _plot_2d_projection(
     variance_ratio: list[float],
 ) -> plt.Figure:
     """Create a Matplotlib 2D scatter plot of PCA-projected sentence embeddings."""
-    fig, ax = plt.subplots(figsize=(6.5, 5.0))
+    fig, ax = plt.subplots(figsize=(7.0, 5.4))
     xs = [p["x"] for p in points_2d]
     ys = [p["y"] for p in points_2d]
 
-    ax.scatter(xs, ys, s=110, color="#2563eb", edgecolors="#0f172a", zorder=3)
+    ax.scatter(xs, ys, s=130, color="#2563eb", edgecolors="#0f172a", zorder=3)
     for pt in points_2d:
         short_text = pt["sentence"][:34] + ("..." if len(pt["sentence"]) > 34 else "")
         ax.annotate(
             f"{pt['label']}: {short_text}",
             (pt["x"], pt["y"]),
             textcoords="offset points",
-            xytext=(6, 6),
-            fontsize=8.5,
+            xytext=(7, 7),
+            fontsize=10.5,
         )
 
     var_x = f"{variance_ratio[0] * 100:.1f}%" if len(variance_ratio) >= 1 else "n/a"
     var_y = f"{variance_ratio[1] * 100:.1f}%" if len(variance_ratio) >= 2 else "0.0%"
     ax.axhline(0, color="#cbd5e1", linewidth=0.8, zorder=1)
     ax.axvline(0, color="#cbd5e1", linewidth=0.8, zorder=1)
-    ax.set_xlabel(f"PC1 ({var_x} variance)")
-    ax.set_ylabel(f"PC2 ({var_y} variance)")
-    ax.set_title("2D PCA Projection of 384D Embeddings")
+    ax.set_xlabel(f"PC1 ({var_x} variance)", fontsize=11)
+    ax.set_ylabel(f"PC2 ({var_y} variance)", fontsize=11)
+    ax.set_title("2D PCA Projection of 384D Embeddings", fontsize=13)
+    ax.tick_params(labelsize=10)
     ax.grid(True, linestyle="--", alpha=0.4, zorder=0)
     fig.tight_layout()
     return fig

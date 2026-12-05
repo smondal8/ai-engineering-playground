@@ -28,6 +28,7 @@ def test_all_five_modules_render_and_module2_actions_succeed(
 
     at = AppTest.from_file("frontend/app.py", default_timeout=30).run()
     assert not at.exception
+    assert any("font-size: 18px" in md.value for md in at.markdown)
 
     # Module 2: Embedding Explorer (regression test for issue #1 tuple unpacking)
     at.sidebar.radio[0].set_value("2. Embedding Explorer").run()
