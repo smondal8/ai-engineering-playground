@@ -129,3 +129,20 @@ def test_rag_validation_errors() -> None:
 
     bad_k = client.post("/api/rag/query", json={"question": "JWT?", "top_k": 0})
     assert bad_k.status_code == 422
+
+
+def test_rag_handles_literal_special_token_markers() -> None:
+    """Regression test for issue #3 across RAG & chunking."""
+    resp = client.post(
+        "/api/rag/query",
+        json={
+            "question": "Why does <|endoftext|> appear in training docs?",
+            "source_mode": "custom_document",
+            "custom_text": "Special marker <|endoftext|> separates documents. " * 6,
+            "chunk_size": 30,
+            "chunk_overlap": 5,
+            "top_k": 2,
+        },
+    )
+    assert resp.status_code == 200
+    assert resp.json()["tokenization"]["token_count"] > 0

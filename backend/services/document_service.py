@@ -59,7 +59,7 @@ def extract_text_from_bytes(
 
     clean_text = text.strip()
     enc = get_encoding(encoding_name)
-    token_count = len(enc.encode(clean_text))
+    token_count = len(enc.encode(clean_text, disallowed_special=()))
 
     return ExtractedDocumentResponse(
         filename=Path(filename).name,

@@ -129,7 +129,7 @@ def _find_split_words(
         if word in seen:
             continue
         seen.add(word)
-        word_ids = encoding.encode(word)
+        word_ids = encoding.encode(word, disallowed_special=())
         if len(word_ids) > 1:
             word_pieces = [
                 encoding.decode_single_token_bytes(tid).decode("utf-8", errors="replace")
@@ -159,7 +159,7 @@ def tokenize_text(
     _validate_prices(input_price_per_1m_usd, output_price_per_1m_usd)
 
     encoding = get_encoding(encoding_name)
-    token_ids = encoding.encode(text)
+    token_ids = encoding.encode(text, disallowed_special=())
     decoded_text = encoding.decode(token_ids)
     tokens = _build_token_pieces(encoding, token_ids)
 
@@ -208,8 +208,9 @@ def decode_tokens(
     try:
         decoded_text = encoding.decode(token_ids)
     except KeyError as exc:
+        detail = exc.args[0] if exc.args else str(exc)
         raise ValueError(
-            f"Token ID {exc} is not mapped to a byte sequence in '{encoding_name}'."
+            f"Unmapped token ID in '{encoding_name}': {detail}."
         ) from exc
 
     tokens = _build_token_pieces(encoding, token_ids)

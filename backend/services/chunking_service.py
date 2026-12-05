@@ -35,7 +35,7 @@ def split_text_into_chunks(
     """Split text into overlapping token windows, recording boundaries and optional embeddings."""
     clean_text = _validate_chunk_params(text, chunk_size, chunk_overlap)
     enc = get_encoding(encoding_name)
-    token_ids = enc.encode(clean_text)
+    token_ids = enc.encode(clean_text, disallowed_special=())
     total_tokens = len(token_ids)
 
     step = chunk_size - chunk_overlap
