@@ -122,3 +122,16 @@ def test_api_embeddings_error_handling() -> None:
         json={"sentence_a": "", "sentence_b": "hello"},
     )
     assert pair_blank.status_code == 400
+
+
+def test_api_embeddings_identical_sentences_no_pca_nan_500() -> None:
+    """Regression test for issue #2: identical sentences must not crash PCA with NaN."""
+    resp = client.post(
+        "/api/embeddings/analyze",
+        json={"sentences": ["Spring Boot REST API", "Spring Boot REST API"]},
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["pca_explained_variance_ratio"] == [0.0, 0.0]
+    assert all(pt["x"] == 0.0 and pt["y"] == 0.0 for pt in data["points_2d"])
+    assert data["most_similar_pair"]["cosine_similarity"] == pytest.approx(1.0, abs=1e-3)
