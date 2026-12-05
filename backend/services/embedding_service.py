@@ -130,10 +130,24 @@ def _project_to_2d(
 ) -> tuple[list[Point2D], list[float]]:
     """Project high-dimensional embeddings into 2D using PCA for visualization."""
     n_samples, n_features = vectors.shape
+    if np.allclose(vectors, vectors[0], atol=1e-7):
+        points = [
+            Point2D(
+                index=idx,
+                label=labels[idx],
+                sentence=sentences[idx],
+                x=0.0,
+                y=0.0,
+            )
+            for idx in range(n_samples)
+        ]
+        return points, [0.0, 0.0]
+
     n_components = min(2, n_samples, n_features)
     pca = PCA(n_components=n_components, random_state=42)
-    coords = pca.fit_transform(vectors)
-    variance_ratio = [round(float(r), 4) for r in pca.explained_variance_ratio_]
+    coords = np.nan_to_num(pca.fit_transform(vectors), nan=0.0, posinf=0.0, neginf=0.0)
+    raw_ratios = np.nan_to_num(pca.explained_variance_ratio_, nan=0.0, posinf=0.0, neginf=0.0)
+    variance_ratio = [round(float(r), 4) for r in raw_ratios]
 
     points: list[Point2D] = []
     for idx in range(n_samples):
