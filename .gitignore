@@ -1,0 +1,30 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Model caches / weights / local data
+.cache/
+*.bin
+*.safetensors
+*.pt
+*.gguf
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.log
