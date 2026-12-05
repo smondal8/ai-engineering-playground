@@ -19,6 +19,62 @@ st.set_page_config(
     layout="wide",
 )
 
+st.markdown(
+    """
+    <style>
+    /* Increase overall UI typography and spacing for comfortable reading */
+    html, body, [class*="css"] {
+        font-size: 18px !important;
+    }
+    .block-container {
+        padding-top: 2rem;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+        max-width: 1400px;
+    }
+    h1 { font-size: 2.3rem !important; }
+    h2 { font-size: 1.8rem !important; }
+    h3 { font-size: 1.4rem !important; }
+    p, li, .stMarkdown, .stAlert p {
+        font-size: 1.08rem !important;
+        line-height: 1.65 !important;
+    }
+    [data-testid="stCaptionContainer"], .stCaption {
+        font-size: 0.96rem !important;
+    }
+    /* Inputs, buttons, tabs, and sidebar */
+    textarea, input, select, .stSelectbox div[data-baseweb="select"] {
+        font-size: 1.05rem !important;
+    }
+    .stButton > button {
+        font-size: 1.02rem !important;
+        padding: 0.5rem 1rem !important;
+    }
+    button[data-baseweb="tab"] p {
+        font-size: 1.08rem !important;
+        font-weight: 600 !important;
+    }
+    [data-testid="stMetricLabel"] p {
+        font-size: 1rem !important;
+    }
+    [data-testid="stMetricValue"] {
+        font-size: 2rem !important;
+    }
+    pre, code {
+        font-size: 0.98rem !important;
+    }
+    section[data-testid="stSidebar"] {
+        min-width: 290px !important;
+    }
+    section[data-testid="stSidebar"] label p {
+        font-size: 1.06rem !important;
+        padding: 0.15rem 0;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.sidebar.title("AI Engineering Playground")
 st.sidebar.caption("Hands-on LLM Engineering Lab")
 
