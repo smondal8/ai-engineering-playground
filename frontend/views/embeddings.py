@@ -266,7 +266,7 @@ def _render_learn_tab() -> None:
     st.divider()
     st.subheader("Interactive Experiments (Live Vector Computations)")
 
-    for idx, (title, sentences, takeaway) in enumerate(_EXPERIMENT_PRESETS.items()):
+    for idx, (title, (sentences, takeaway)) in enumerate(_EXPERIMENT_PRESETS.items()):
         with st.expander(title, expanded=(idx == 0)):
             for s_idx, sent in enumerate(sentences, start=1):
                 st.markdown(f"- **S{s_idx}:** {sent}")
